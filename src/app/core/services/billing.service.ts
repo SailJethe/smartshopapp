@@ -18,7 +18,10 @@ export interface BillingTotals {
 export class BillingService {
   readonly bills = signal<Bill[]>([]);
 
-  constructor(private readonly storage: StorageService, private readonly productService: ProductService) {
+  constructor(
+    private readonly storage: StorageService,
+    private readonly productService: ProductService,
+  ) {
     this.bills.set(this.storage.get<Bill[]>(BILLS_KEY, []));
   }
 
@@ -42,7 +45,12 @@ export class BillingService {
     return Math.round((value + Number.EPSILON) * 100) / 100;
   }
 
-  createDraftBill(items: BillItem[], customerName: string, discount: number, gstPercentage: number): Bill {
+  createDraftBill(
+    items: BillItem[],
+    customerName: string,
+    discount: number,
+    gstPercentage: number,
+  ): Bill {
     const totals = this.calculateTotals(items, discount, gstPercentage);
     return {
       id: crypto.randomUUID(),
@@ -55,7 +63,10 @@ export class BillingService {
   }
 
   completeSale(bill: Bill): boolean {
-    if (this.bills().some((savedBill) => savedBill.id === bill.id) || !this.productService.reduceStock(bill.items)) {
+    if (
+      this.bills().some((savedBill) => savedBill.id === bill.id) ||
+      !this.productService.reduceStock(bill.items)
+    ) {
       return false;
     }
 
