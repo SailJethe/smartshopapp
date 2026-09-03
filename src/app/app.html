@@ -1,0 +1,30 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav #drawer class="sidenav" mode="side" opened>
+    <div class="brand">
+      <div class="brand-mark"><mat-icon>storefront</mat-icon></div>
+      <div><strong>SmartShop</strong><span>Inventory &amp; Billing</span></div>
+    </div>
+
+    <mat-nav-list aria-label="Primary navigation">
+      @for (item of navigationItems; track item.route) {
+        <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="sidenav-footer"><mat-icon>offline_bolt</mat-icon><span>Local mode</span></div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="topbar">
+      <button mat-icon-button class="menu-button" aria-label="Toggle navigation" (click)="drawer.toggle()"><mat-icon>menu</mat-icon></button>
+      <span class="page-title">{{ pageTitle }}</span>
+      <span class="topbar-spacer"></span>
+      <span class="admin-label"><mat-icon>account_circle</mat-icon> Admin</span>
+    </mat-toolbar>
+
+    <main class="page-content"><router-outlet /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

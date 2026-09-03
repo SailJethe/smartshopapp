@@ -1,0 +1,22 @@
+:host { display: block; height: 100dvh; }
+.shell { height: 100%; background: var(--surface-muted); }
+.sidenav { display: flex; flex-direction: column; width: 248px; padding: 24px 12px 16px; border-right: 1px solid var(--border); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 12px 30px; }
+.brand-mark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 10px; color: white; background: var(--ink); }
+.brand strong, .brand span { display: block; }
+.brand strong { color: var(--ink); font-size: 1.05rem; }
+.brand span { margin-top: 2px; color: var(--muted); font-size: 0.72rem; }
+mat-nav-list { display: grid; gap: 6px; }
+mat-nav-list a { border-radius: 8px; color: var(--muted); }
+mat-nav-list a.active-link { color: var(--ink); background: var(--accent-soft); }
+.sidenav-footer { display: flex; align-items: center; gap: 8px; margin: auto 12px 0; padding-top: 24px; color: var(--muted); font-size: 0.78rem; }
+.sidenav-footer mat-icon { color: var(--success); font-size: 18px; }
+.topbar { height: 72px; padding: 0 32px; border-bottom: 1px solid var(--border); color: var(--ink); background: var(--surface); }
+.menu-button { display: none; margin-right: 8px; }
+.page-title { font-size: 1.15rem; font-weight: 650; }
+.topbar-spacer { flex: 1; }
+.admin-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.88rem; }
+.admin-label mat-icon { color: var(--accent); }
+.page-content { max-width: 1440px; margin: 0 auto; padding: 32px; }
+@media (max-width: 800px) { .sidenav { width: 220px; } .menu-button { display: inline-flex; } .topbar { padding: 0 16px; } .page-content { padding: 20px 16px; } }
+@media print { .sidenav, .topbar { display: none; } .page-content { padding: 0; } }

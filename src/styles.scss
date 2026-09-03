@@ -1,0 +1,50 @@
+@use '@angular/material' as mat;
+@use '@material-design-icons/font/filled.css';
+
+:root {
+  --ink: #17211b;
+  --muted: #68736c;
+  --surface: #ffffff;
+  --surface-muted: #f5f7f4;
+  --border: #dfe5df;
+  --accent: #176b4d;
+  --accent-soft: #e1f1e9;
+  --success: #27835a;
+  --warning: #b66a19;
+}
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$green-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+  color-scheme: light;
+  font-family: Roboto, sans-serif;
+  background: var(--surface-muted);
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; color: var(--ink); background: var(--surface-muted); }
+h1, h2, p { margin: 0; }
+h1 { margin-top: 6px; font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.15; }
+h2 { font-size: 1.05rem; }
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.page-heading p { margin-top: 8px; color: var(--muted); }
+.eyebrow { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.empty-state { margin-top: 28px; color: var(--muted); }
+button mat-icon { margin-right: 6px; }
+
+@media (max-width: 520px) {
+  .page-heading { align-items: stretch; flex-direction: column; }
+}
+
+@media print {
+  body.printing-invoice * { visibility: hidden !important; }
+  body.printing-invoice #invoice,
+  body.printing-invoice #invoice * { visibility: visible !important; }
+  body.printing-invoice #invoice { position: absolute; top: 0; left: 0; width: 100%; margin: 0; border: 0; box-shadow: none; }
+}
