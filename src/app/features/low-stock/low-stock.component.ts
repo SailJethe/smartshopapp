@@ -1,6 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { ProductService } from '../../core/services/product.service';
 
-@Component({ selector: 'app-low-stock', imports: [MatCardModule, MatIconModule], template: `<section class="page-heading"><div><span class="eyebrow">Stock alerts</span><h1>Low Stock</h1><p>Keep an eye on products that need replenishing.</p></div><mat-icon class="alert-icon">notifications_none</mat-icon></section><mat-card class="section-card"><h2>Products needing attention</h2><p class="empty-state">Low-stock products will appear here in Phase 5.</p></mat-card>`, styles: `.alert-icon { color: var(--warning); font-size: 28px; width: 28px; height: 28px; } .section-card { min-height: 300px; padding: 24px; border: 1px solid var(--border); box-shadow: none; }` })
-export class LowStockComponent {}
+@Component({
+  selector: 'app-low-stock',
+  imports: [MatCardModule, MatIconModule],
+  template: `
+    <section class="page-heading"><div><span class="eyebrow">Stock alerts</span><h1>Low Stock</h1><p>Keep an eye on products that need replenishing.</p></div><mat-icon class="alert-icon">notifications_none</mat-icon></section>
+    <mat-card class="section-card"><div class="card-heading"><div><h2>Products needing attention</h2><span class="record-count">{{ lowStockProducts().length }} products</span></div></div>@if (lowStockProducts().length) { <div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Current stock</th><th>Minimum stock</th><th>Status</th></tr></thead><tbody>@for (product of lowStockProducts(); track product.id) { <tr><td class="product-name">{{ product.name }}</td><td>{{ product.sku }}</td><td>{{ product.stockQuantity }}</td><td>{{ product.minimumStock }}</td><td><span class="status" [class.status-out]="product.stockQuantity === 0">{{ product.stockQuantity === 0 ? 'Out of Stock' : 'Low Stock' }}</span></td></tr> }</tbody></table></div> } @else { <div class="empty-state"><mat-icon>check_circle</mat-icon><strong>All products are well stocked</strong><span>No replenishment is needed.</span></div> }</mat-card>
+  `,
+  styles: `
+    .alert-icon { color: var(--warning); font-size: 28px; width: 28px; height: 28px; } .section-card { padding: 24px; border: 1px solid var(--border); box-shadow: none; } .card-heading { margin-bottom: 18px; } .record-count { display: block; margin-top: 6px; color: var(--muted); font-size: .82rem; } .table-wrap { overflow-x: auto; } table { width: 100%; min-width: 620px; border-collapse: collapse; } th, td { padding: 15px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; } th { color: var(--muted); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; } td { color: var(--muted); font-size: .9rem; } th:first-child, td:first-child { padding-left: 0; } .product-name { color: var(--ink); font-weight: 650; } .status { display: inline-flex; padding: 5px 9px; border-radius: 999px; color: var(--warning); background: #fff0d9; font-size: .75rem; font-weight: 650; } .status-out { color: #a33f3f; background: #fbe5e2; } .empty-state { display: grid; place-items: center; gap: 8px; min-height: 240px; color: var(--muted); text-align: center; } .empty-state mat-icon { color: var(--success); font-size: 32px; width: 32px; height: 32px; }
+  `,
+})
+export class LowStockComponent {
+  private readonly productService = inject(ProductService);
+  protected readonly lowStockProducts = computed(() => this.productService.getLowStockProducts());
+}
