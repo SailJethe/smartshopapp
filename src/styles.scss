@@ -43,8 +43,8 @@ button mat-icon { margin-right: 6px; }
 }
 
 @media print {
-  body.printing-invoice * { visibility: hidden !important; }
-  body.printing-invoice #invoice,
-  body.printing-invoice #invoice * { visibility: visible !important; }
-  body.printing-invoice #invoice { position: absolute; top: 0; left: 0; width: 100%; margin: 0; border: 0; box-shadow: none; }
+  body.printing-invoice app-root { display: none !important; }
+  body.printing-invoice .invoice-print-root { display: block !important; width: 100% !important; }
+  body.printing-invoice .invoice-print-root #invoice { display: block !important; width: 100% !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
+  body.printing-invoice .invoice-print-root .invoice-actions { display: none !important; }
 }
