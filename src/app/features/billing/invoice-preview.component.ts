@@ -44,13 +44,16 @@ import { Bill } from '../../core/models/bill.model';
 export class InvoicePreviewComponent implements AfterViewInit {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly bill = input.required<Bill>();
+  readonly autoPrint = input(false);
   readonly completeRequested = output<void>();
+  readonly printCompleted = output<void>();
 
   ngAfterViewInit(): void {
     setTimeout(() => {
       const invoice = this.host.nativeElement.querySelector<HTMLElement>('#invoice');
       invoice?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       invoice?.focus({ preventScroll: true });
+      if (this.autoPrint()) this.print();
     }, 0);
   }
 
@@ -66,6 +69,7 @@ export class InvoicePreviewComponent implements AfterViewInit {
     window.addEventListener('afterprint', () => {
       document.body.classList.remove('printing-invoice');
       printCopy.remove();
+      this.printCompleted.emit();
     }, { once: true });
     window.print();
   }
